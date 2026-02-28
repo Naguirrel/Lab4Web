@@ -1,0 +1,107 @@
+:root {
+  --blue: #1a1aff;
+  --yellow: #ffea00;
+  --bg: #000814;
+  --size: clamp(280px, 45vw, 500px);
+  --border: clamp(14px, 2vw, 24px);
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  background: var(--bg);
+}
+
+body:has(.shield:hover) {
+  --blue: #1010cc;
+  --yellow: #ffd000;
+}
+
+.shield {
+  width: var(--size);
+  aspect-ratio: 0.8;
+  display: grid;
+  grid-template-rows: 35% 30% 35%;
+  background: var(--yellow);
+  padding: var(--border);
+  box-sizing: border-box;
+  clip-path: polygon(
+    10% 0%,
+    50% 8%,
+    90% 0%,
+    100% 35%,
+    85% 85%,
+    50% 100%,
+    15% 85%,
+    0% 35%
+  );
+}
+
+.top,
+.bottom {
+  background: var(--blue);
+}
+
+.top {
+  border-bottom-left-radius: 50% 40%;
+  border-bottom-right-radius: 50% 40%;
+}
+
+.middle {
+  display: grid;
+  place-items: center;
+  background: var(--yellow);
+}
+
+.middle > h1 {
+  display: flex;
+  gap: clamp(0.5rem, 2vw, 2rem);
+  margin: 0;
+  font-size: clamp(2rem, 6vw, 5rem);
+  font-family: Impact, sans-serif;
+  color: var(--blue);
+}
+
+.middle > h1 span:first-child {
+  align-self: start;
+}
+
+.middle > h1 span:nth-child(2) {
+  align-self: center;
+}
+
+.middle > h1 span:nth-child(3) {
+  align-self: center;
+}
+
+.middle > h1 span:last-child {
+  align-self: end;
+}
+
+.shield section + section {
+  border-top: 4px solid var(--yellow);
+}
+
+.shield section ~ section {
+  position: relative;
+}
+
+.top::after,
+.bottom::after {
+  content: "";
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.middle h1 span {
+  letter-spacing: 4px;
+}
+
+footer {
+  margin-top: 2rem;
+  text-align: center;
+  color: var(--yellow);
+}
